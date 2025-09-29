@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.primeroclase.componentes.ConstraintChain
 import com.example.primeroclase.componentes.CuatroLayOut
+import com.example.primeroclase.componentes.CuatroLayOutDos
 import com.example.primeroclase.componentes.DosLayOut
 import com.example.primeroclase.componentes.DosLayOutDos
 import com.example.primeroclase.componentes.MyBox
@@ -60,7 +61,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     //ConstraintChain(modifier)
     //UnoLayOutDos(modifier)
     //DosLayOutDos(modifier)
-    TresLayOutDos(modifier)
+    //TresLayOutDos(modifier)
+    CuatroLayOutDos(modifier)
 }
 
 @Preview(showBackground = true)
