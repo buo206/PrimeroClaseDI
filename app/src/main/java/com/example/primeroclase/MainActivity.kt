@@ -23,6 +23,7 @@ import com.example.primeroclase.componentes.MyConstraintGuide
 import com.example.primeroclase.componentes.MyContraint
 import com.example.primeroclase.componentes.MyRow
 import com.example.primeroclase.componentes.TresLayOut
+import com.example.primeroclase.componentes.TresLayOutDos
 import com.example.primeroclase.componentes.UnoLayOut
 import com.example.primeroclase.componentes.UnoLayOutDos
 import com.example.primeroclase.ui.theme.PrimeroClaseTheme
@@ -58,7 +59,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     //MyConstraintGuide(modifier)
     //ConstraintChain(modifier)
     //UnoLayOutDos(modifier)
-    DosLayOutDos(modifier)
+    //DosLayOutDos(modifier)
+    TresLayOutDos(modifier)
 }
 
 @Preview(showBackground = true)
