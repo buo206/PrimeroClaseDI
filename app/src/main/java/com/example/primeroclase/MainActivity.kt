@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.primeroclase.State.MyState
+import com.example.primeroclase.State.MyState2
 import com.example.primeroclase.componentes.ConstraintChain
 import com.example.primeroclase.componentes.CuatroLayOut
 import com.example.primeroclase.componentes.CuatroLayOutDos
@@ -62,7 +64,9 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     //UnoLayOutDos(modifier)
     //DosLayOutDos(modifier)
     //TresLayOutDos(modifier)
-    CuatroLayOutDos(modifier)
+    //CuatroLayOutDos(modifier)
+    //MyState(modifier)
+    MyState2(modifier)
 }
 
 @Preview(showBackground = true)
