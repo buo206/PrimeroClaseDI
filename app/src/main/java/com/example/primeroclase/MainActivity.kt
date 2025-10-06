@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.primeroclase.State.MyButton
+import com.example.primeroclase.State.MyButton01
 import com.example.primeroclase.State.MyState
 import com.example.primeroclase.State.MyState2
 import com.example.primeroclase.State.MyText
@@ -72,7 +74,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     //MyState(modifier)
     //MyState2(modifier)
     //MyText(modifier = modifier)
-    MyTextFieldParent(modifier)
+    //MyTextFieldParent(modifier)
+    MyButton(modifier)
 }
 
 @Preview(showBackground = true)
