@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.primeroclase.State.MyState
 import com.example.primeroclase.State.MyState2
 import com.example.primeroclase.State.MyText
+import com.example.primeroclase.State.MyTextFieldParent
 import com.example.primeroclase.componentes.CincoLayOutDos
 import com.example.primeroclase.componentes.ConstraintChain
 import com.example.primeroclase.componentes.CuatroLayOut
@@ -71,6 +72,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     //MyState(modifier)
     //MyState2(modifier)
     //MyText(modifier = modifier)
+    MyTextFieldParent(modifier)
 }
 
 @Preview(showBackground = true)
