@@ -70,12 +70,32 @@ fun MyTextFieldDato(nombre: String, value: String, onValueChange: (String) -> Un
         )
         TextField(
             value = value,
-            onValueChange = onValueChange
+            onValueChange ={
+                /*nuevoText ->
+                val limpio = nuevoTexto.filter{it.isDigit() || it =='.'}
+                onValueChange(limpio)}
+                 */
+                onValueChange(it)},
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
     }
 }
 
 
+@Composable
+fun Operacion(operacion : String , enable : Boolean = true , onClick: () -> Unit){
+    Button(enabled = enable,
+        onClick={onClick()}
+    ){
+
+    }
+}
+/* pa llamarlo
+*   Operacion("Sumar" ){
+*       //a y b son los text field previamente decalrado y resultado una var
+*       resultado = a.toInt() + b.toInt()
+* }
+* */
 @Composable
 fun MyButton02(signo : String , onClick: () -> Unit){
     Button(
