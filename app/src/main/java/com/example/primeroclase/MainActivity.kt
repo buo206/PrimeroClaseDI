@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.primeroclase.Calculadora.MyCalculadora
+import com.example.primeroclase.ProyectoCalculadora.Calculator
 import com.example.primeroclase.State.MyButton
 import com.example.primeroclase.State.MyButton01
 import com.example.primeroclase.State.MyState
@@ -77,7 +78,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     //MyText(modifier = modifier)
     //MyTextFieldParent(modifier)
     //MyButton(modifier)
-    MyCalculadora(modifier)
+    //MyCalculadora(modifier)
+    Calculator(modifier)
 }
 
 @Preview(showBackground = true)
