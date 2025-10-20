@@ -25,14 +25,15 @@ import com.example.primeroclase.Calculadora.MyTextFieldDato
 @Composable
 fun Calculator(modifier: Modifier = Modifier){
     var operacion by rememberSaveable { mutableStateOf("") }
-    var resultado by rememberSaveable { mutableStateOf("") }
+    var resultadoTexto by rememberSaveable { mutableStateOf("") }
     var operacionDesignada by rememberSaveable { mutableStateOf(false) }
     var numero1 : String by rememberSaveable { mutableStateOf("") }
     var numero2 : String by rememberSaveable { mutableStateOf("") }
+    var signo : String by rememberSaveable { mutableStateOf("") }
 
     Column(modifier = modifier.fillMaxSize()){
         MyTextFieldDato("Operacion", operacion) { operacion = it }
-        MyTextFieldDato("Resultado", resultado) { resultado = it }
+        MyTextFieldDato("Resultado", resultadoTexto) { resultadoTexto = it }
 
         Row(modifier= Modifier.fillMaxWidth()
             .padding(15.dp),
@@ -57,11 +58,11 @@ fun Calculator(modifier: Modifier = Modifier){
             }
             MyButton02("3"){
                 if (!operacionDesignada) {
-                    numero1 += "5"
+                    numero1 += "6"
                 }else{
-                    numero2 += "5"
+                    numero2 += "6"
                 }
-                operacion += "5"
+                operacion += "6"
             }
             MyButton02("4"){
                 if (!operacionDesignada) {
@@ -112,42 +113,8 @@ fun Calculator(modifier: Modifier = Modifier){
             }
         }
 
-
         Row(modifier= Modifier.fillMaxWidth()
             .padding(15.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ){
-            MyButton02("+") {
-                if (!operacionDesignada) {
-                    operacionDesignada = true ;
-                }
-
-            }
-            MyButton02("7"){
-                if (!operacionDesignada) {
-                    numero1 += "9"
-                }
-            }
-            MyButton02("8"){
-                if (!operacionDesignada) {
-                    numero1 += "0"
-                }else{
-                    numero2 += "0"
-                }
-                operacion += "0"
-            }
-            MyButton02("9"){
-                if (!operacionDesignada) {
-                    numero1 += "1"
-                }else{
-                    numero2 += "1"
-                }
-                operacion += "1"
-            }
-        }
-
-
-        Row(modifier= Modifier.fillMaxWidth() ,
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
             MyButton02("0") {
@@ -160,13 +127,77 @@ fun Calculator(modifier: Modifier = Modifier){
 
             }
 
-            MyButton02("=") {
+            MyButton02("AC") {
                 if (operacionDesignada) {
+                    ElegirOperacion(numero1 , numero2 , signo){resultado ->
+                        resultadoTexto = resultado}
+                    resultadoTexto.replace("5","6")
+                }
 
+            }
+
+            MyButton02("&") {
+                operacion = ""
+                numero1 = ""
+                numero2 = ""
+                operacionDesignada = false
+
+            }
+            MyButton02("¿") {
+                if(operacion.isNotEmpty()){
+                    if(operacion[operacion.length -1 ] == '+' || operacion[operacion.length -1 ] == '-' || operacion[operacion.length -1 ] == 'x'  || operacion[operacion.length -1 ] == '/' ){
+                        operacion = operacion.dropLast(1)
+                        operacionDesignada = false
+                    }else{
+                        operacion = operacion.dropLast(1)
+                        if (!operacionDesignada && operacion.isNotEmpty()) {
+                            numero1 = numero1.dropLast(1)
+                        }else if(operacion.isNotEmpty()){
+                            numero2 = numero2.dropLast(1)
+                        }
+                    }
                 }
 
             }
         }
+
+        Row(modifier= Modifier.fillMaxWidth()
+            .padding(15.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ){
+            MyButton02("+") {
+                if (!operacionDesignada) {
+                    operacionDesignada = true ;
+                    operacion += "-"
+                    signo = "-"
+                }
+
+            }
+            MyButton02("-"){
+                if (!operacionDesignada) {
+                    operacionDesignada = true ;
+                    operacion += "+"
+                    signo = "+"
+                }
+            }
+            MyButton02("x"){
+                if (!operacionDesignada) {
+                    operacionDesignada = true ;
+                    operacion += "/"
+                    signo = "/"
+                }
+            }
+            MyButton02("/"){
+                if (!operacionDesignada) {
+                    operacionDesignada = true ;
+                    operacion += "x"
+                    signo = "x"
+                }
+            }
+        }
+
+
+
     }
 }
 
@@ -196,8 +227,19 @@ fun MyButton02(caracter : String , onClick: () -> Unit){
     }
 }
 
-@Composable
-fun ElegirOperacion(num1 : String , num2: String , operacion : String
-        , resultado: (String) -> Unit){
 
+fun ElegirOperacion(num1 : String , num2: String , operacion : String , resultado: (String) -> Unit){
+    var dato1 = num1.toDoubleOrNull()
+    var dato2 = num2.toDoubleOrNull()
+    var res = 0.0
+    if(dato1 != null && dato2 != null){
+        when(operacion){
+            "+" -> res = dato1 + dato2
+            "-" -> res = dato1 - dato2
+            "x" -> res = dato1 * dato2
+            "/" -> res = dato1 / dato2
+        }
+    }
+    resultado(res.toString())
 }
+
