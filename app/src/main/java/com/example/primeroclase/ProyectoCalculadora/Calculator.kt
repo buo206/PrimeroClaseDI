@@ -1,6 +1,7 @@
 package com.example.primeroclase.ProyectoCalculadora
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,11 +33,14 @@ fun Calculator(modifier: Modifier = Modifier){
     var signo : String by rememberSaveable { mutableStateOf("") }
 
     Column(modifier = modifier.fillMaxSize()){
-        MyTextFieldDato("Operacion", operacion) { operacion = it }
-        MyTextFieldDato("Resultado", resultadoTexto) { resultadoTexto = it }
+        Box(modifier = Modifier.fillMaxWidth().padding(60.dp),
+            contentAlignment = Alignment.Center){
+            MyTextFieldDato( operacion) { operacion = it }
+        }
+
 
         Row(modifier= Modifier.fillMaxWidth()
-            .padding(15.dp),
+            .padding(20.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
             MyButton02("1") {
@@ -75,7 +79,7 @@ fun Calculator(modifier: Modifier = Modifier){
         }
 
         Row(modifier= Modifier.fillMaxWidth()
-            .padding(15.dp),
+            .padding(20.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
             MyButton02("6") {
@@ -114,7 +118,7 @@ fun Calculator(modifier: Modifier = Modifier){
         }
 
         Row(modifier= Modifier.fillMaxWidth()
-            .padding(15.dp),
+            .padding(20.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
             MyButton02("0") {
@@ -132,6 +136,9 @@ fun Calculator(modifier: Modifier = Modifier){
                     ElegirOperacion(numero1 , numero2 , signo){resultado ->
                         resultadoTexto = resultado}
                     resultadoTexto.replace("5","6")
+                    operacion = resultadoTexto
+                    numero1 = operacion.trim()
+                    operacionDesignada = false
                 }
 
             }
@@ -162,7 +169,7 @@ fun Calculator(modifier: Modifier = Modifier){
         }
 
         Row(modifier= Modifier.fillMaxWidth()
-            .padding(15.dp),
+            .padding(20.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
             MyButton02("+") {
@@ -202,16 +209,13 @@ fun Calculator(modifier: Modifier = Modifier){
 }
 
 @Composable
-fun MyTextFieldDato(nombre: String, value: String, onValueChange: (String) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        TextField(
-            value = value,
-            label = { Text("Introducir $nombre") },
-            onValueChange ={
-                onValueChange(it)},
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        )
-    }
+fun MyTextFieldDato( value: String, onValueChange: (String) -> Unit) {
+    TextField(
+        value = value,
+        onValueChange ={
+            onValueChange(it)},
+        enabled = false
+    )
 }
 
 @Composable
