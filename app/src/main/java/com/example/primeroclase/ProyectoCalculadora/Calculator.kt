@@ -204,12 +204,9 @@ fun Calculator(modifier: Modifier = Modifier){
 @Composable
 fun MyTextFieldDato(nombre: String, value: String, onValueChange: (String) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = "Introducir Dato $nombre",
-            modifier = Modifier.padding(end = 10.dp)
-        )
         TextField(
             value = value,
+            label = { Text("Introducir $nombre") },
             onValueChange ={
                 onValueChange(it)},
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
