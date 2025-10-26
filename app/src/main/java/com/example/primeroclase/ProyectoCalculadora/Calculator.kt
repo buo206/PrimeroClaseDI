@@ -135,8 +135,7 @@ fun Calculator(modifier: Modifier = Modifier){
                 if (operacionDesignada) {
                     ElegirOperacion(numero1 , numero2 , signo){resultado ->
                         resultadoTexto = resultado}
-                    resultadoTexto.replace("5","6")
-                    operacion = resultadoTexto
+                    operacion = resultadoTexto.replace("5","6")
                     numero1 = operacion.trim()
                     operacionDesignada = false
                 }
